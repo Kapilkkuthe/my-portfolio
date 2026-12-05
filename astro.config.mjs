@@ -6,6 +6,7 @@ export default defineConfig({
   output: "static",
   outDir: "./_site",
   trailingSlash: "always",
+  compressHTML: true,
   markdown: {
     syntaxHighlight: false,
     processor: satteri({
