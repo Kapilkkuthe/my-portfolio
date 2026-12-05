@@ -35,7 +35,7 @@ Goal: Migrate `kapilkuthe.me` from Eleventy (11ty) + Tailwind v3 to latest stabl
 - Custom domain `https://kapilkuthe.me` is configured in `src/_data/site.json`.
 
 ### Risks & Mitigations
-1. **Node.js version mismatch**: Default `node` in PATH is `v12.22.9`, which cannot run modern Astro. `nvm` has `v20.15.1` and `v22.5.1` installed. Mitigation: use Node 20/22 for all Astro CLI/build commands and ensure deployment Node version is compatible (`.nvmrc` / `engines` if approved later).
+1. **Node.js version mismatch**: Default `node` in PATH was `v12.22.9`, whereas Astro `^7.4.14` requires `node >= 22.23.4`. Mitigation: pinned `v24.23.0` in `.nvmrc` and run `nvm use` before commands.
 2. **Non-destructive scaffolding alongside Eleventy**: Existing files (`package.json`, `src/`, `tailwind.config.js`) must not be overwritten in Step 2. Mitigation: inspect/install Astro carefully or use an isolated config/entry layout until cutover, keeping Eleventy files untouched until Step 8.
 3. **Tailwind v3 + Typography parity**: Design depends on Tailwind v3 utilities, `darkMode: "class"`, custom CSS variables (`--bg`, `--text`, `--accent`, `--nav-active`), and `@tailwindcss/typography` (`prose dark:prose-invert`). Mitigation: preserve Tailwind v3 + PostCSS/Astro integration rather than upgrading to Tailwind v4 unexpectedly.
 4. **URL & trailing-slash parity**: Must preserve `/`, `/blog/`, `/blog/page/<n>/`, `/blog/why-learn-golang/`, `/sitemap.xml`, `/robots.txt`, and `/assets/...` (including `Kapil_Kuthe_Resume.pdf` and `profile.webp`). Mitigation: configure Astro `site: "https://kapilkuthe.me"`, `trailingSlash: "always"` (or matching directory output), and `public/assets/`.
@@ -49,8 +49,8 @@ Goal: Migrate `kapilkuthe.me` from Eleventy (11ty) + Tailwind v3 to latest stabl
 - **Node version**: Pinned in `.nvmrc` (`v24.23.0`); run `nvm use` before commands.
 - **Directory structure under `src/`**: `pages/`, `layouts/`, `components/` (one per section), `data/` (JSON), `content/blog/`. Copy, don't move or edit, files Eleventy uses.
 - **Styling & theme**: Keep Tailwind v3 via PostCSS (`postcss.config.js` + `tailwind.config.js` with `.astro` added to `content`); do not use `@astrojs/tailwind` or upgrade to v4. Preserve existing color/font theme tokens; no redesign.
-- **Coexistence & scripts**: Keep `npm run build` for Eleventy; add `dev:astro` and `build:astro`. `.eleventyignore` excludes Astro directories from Eleventy; Astro only builds `src/pages/`. `dist/` and `.astro/` are in `.gitignore`.
-- **Hosting**: Cloudflare Pages static output (`output: "static"` in `astro.config.mjs`). In Step 8, point `npm run build` to Astro with `outDir: "./_site"`.
+- **Coexistence & scripts**: During Steps 2–7, Eleventy used `npm run build` (`_site/`) and Astro used `build:astro` (`dist/`). In Step 8a/8b, `npm run build` was switched to Astro (`outDir: "./_site"`) and Eleventy files/packages were removed. `.astro/` and `_site/` are in `.gitignore`.
+- **Hosting**: Cloudflare Pages static output (`output: "static"`, `outDir: "./_site"` in `astro.config.mjs`; no `@astrojs/cloudflare` adapter, no wrangler config).
 
 ---
 
@@ -64,4 +64,4 @@ Goal: Migrate `kapilkuthe.me` from Eleventy (11ty) + Tailwind v3 to latest stabl
 - [x] **Step 6**: Disabled `smartPunctuation` via `satteri({ features: { smartPunctuation: false } })` in `astro.config.mjs` (preserving heading IDs), added `/sitemap.xml` (`src/pages/sitemap.xml.ts`, including posts + pagination) and `/robots.txt` (`src/pages/robots.txt.ts`), synced `public/assets/css/style.css`, and verified asset checksums + post text/sitemap/robots parity.
 - [x] **Step 7**: Deleted `_site/` and `dist/`, ran clean `npm ci`, `npm run build`, and `npm run build:astro`; verified full HTML/link/anchor/asset/meta/canonical/OG/JSON-LD parity (0 missing files, 0 broken links/anchors/assets, only extra `_astro/BaseLayout.*.css`; `public/assets/css/*` and `public/assets/js/*` are unused by Astro), no draft/test posts, and clean git status.
 - [x] **Step 8a**: Switched `astro.config.mjs` `outDir` to `./_site`, pointed `start`/`dev`/`build`/`preview` scripts in `package.json` to Astro (kept `build:eleventy`), untracked `_site/` (`git rm -r --cached _site`, ignored via `.gitignore`), verified `npm ci` + `npm run build` outputs Astro site to `_site/`, and pushed `astro-migration`.
-- [ ] **Step 8b** (pending approval): Remove `.eleventy.js`, `.eleventyignore`, `src/{_includes,_data,blog,assets,index.njk,robots.njk,sitemap.njk}`, `public/assets/{css,js}`; uninstall `@11ty/eleventy`, `concurrently`, `postcss-cli`; update `tailwind.config.js` and `README.md`.
+- [x] **Step 8b**: Removed `.eleventy.js`, `.eleventyignore`, `src/{_includes,_data,blog,assets,index.njk,robots.njk,sitemap.njk}`, `public/assets/{css,js}`; uninstalled `@11ty/eleventy`, `concurrently`, `postcss-cli`; removed `css:build`, `css:watch`, `build:eleventy` scripts; updated `tailwind.config.js`, `README.md`, and Node notes in `MIGRATION.md`; verified `npm ci` + `npm run build` and routes/links/assets.

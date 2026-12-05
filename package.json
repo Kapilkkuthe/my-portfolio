@@ -1,19 +1,15 @@
 {
   "name": "my-portfolio",
   "version": "1.0.0",
-  "description": "Kapil Kuthe - Personal Portfolio with Eleventy and Tailwind",
-  "main": ".eleventy.js",
+  "description": "Kapil Kuthe - Personal Portfolio with Astro and Tailwind",
   "scripts": {
     "start": "astro dev",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "css:build": "postcss src/assets/css/input.css -o src/assets/css/style.css",
-    "css:watch": "postcss src/assets/css/input.css -o src/assets/css/style.css --watch",
-    "build:eleventy": "npm run css:build && eleventy"
+    "preview": "astro preview"
   },
   "keywords": [
-    "eleventy",
+    "astro",
     "tailwind",
     "portfolio",
     "blog"
@@ -21,13 +17,10 @@
   "author": "Kapil Kuthe",
   "license": "MIT",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.2",
     "@tailwindcss/typography": "^0.5.16",
     "astro": "^7.4.14",
     "autoprefixer": "^10.4.21",
-    "concurrently": "^9.0.1",
     "postcss": "^8.5.6",
-    "postcss-cli": "^11.0.1",
     "tailwindcss": "^3.4.17"
   }
 }
