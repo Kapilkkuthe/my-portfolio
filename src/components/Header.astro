@@ -148,4 +148,30 @@ import site from "../data/site.json";
     const underline = blogLink.querySelector("span");
     if (underline) underline.style.width = "100%";
   }
+
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll("nav a[href*='#']");
+
+  if (sections.length > 0 && navLinks.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute("id");
+          const navLink = document.querySelector(`nav a[href="/#${id}"]`);
+
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) =>
+              link.classList.remove("text-amber-500", "font-semibold")
+            );
+            navLink?.classList.add("text-amber-500", "font-semibold");
+          }
+        });
+      },
+      { threshold: 0.6 }
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+  }
 </script>

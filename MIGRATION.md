@@ -59,7 +59,7 @@ Goal: Migrate `kapilkuthe.me` from Eleventy (11ty) + Tailwind v3 to latest stabl
 - [x] **Step 1**: Review stack, structure, build, deploy setup, risks; create `astro-migration` branch and `MIGRATION.md`.
 - [x] **Step 2**: Scaffold Astro (`astro` `^7.4.14`), `.nvmrc`, `astro.config.mjs`, `.eleventyignore`, `src/{pages,layouts,components,data,content/blog}`, `tailwind.config.js` `.astro` glob, `dev:astro`/`build:astro` scripts; both Eleventy (`_site/`) and Astro (`dist/`) builds pass without cross-processing.
 - [x] **Step 3**: Port base layout (`src/layouts/BaseLayout.astro`), `Header.astro`, `Footer.astro`, `src/styles/global.css` (from `input.css`), `src/data/site.json`, inline `<head>` theme script + header/menu/theme JS, and copied `src/assets/` -> `public/assets/`.
-- [ ] **Step 4**: Port home page sections (`Hero`, `Skills`, `Projects`, `Experience`, `Contact`) as Astro components backed by copied JSON data.
+- [x] **Step 4**: Port home page sections (`Hero`, `Skills`, `Projects`, `Experience`, `Contact`) as Astro components backed by copied JSON data (`skills.json`, `projects.json`, `experience.json`), port scrollspy into `Header.astro`, and verify `dist/index.html` matches `_site/index.html`.
 - [ ] **Step 5**: Port blog using Astro Content Collections, preserving `/blog/`, pagination, tags, JSON-LD, and `/blog/why-learn-golang/` URL.
 - [ ] **Step 6**: Port static assets (`/assets/...`, resume PDF, images), SEO/OG meta tags, `sitemap.xml`, `robots.txt` (no RSS exists currently).
 - [ ] **Step 7**: Run production build, verify all routes, assets, links, SEO tags, and compare output with `_site/`.
