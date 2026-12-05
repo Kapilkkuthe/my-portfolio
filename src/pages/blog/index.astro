@@ -1,0 +1,16 @@
+---
+import BlogIndex from "../../components/BlogIndex.astro";
+import { getSortedPosts, POSTS_PER_PAGE } from "../../utils/blog";
+
+const allPosts = await getSortedPosts();
+const lastPage = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+const posts = allPosts.slice(0, POSTS_PER_PAGE);
+const nextUrl = lastPage > 1 ? "/blog/page/2/" : undefined;
+---
+
+<BlogIndex
+  posts={posts}
+  currentPage={1}
+  lastPage={lastPage}
+  nextUrl={nextUrl}
+/>

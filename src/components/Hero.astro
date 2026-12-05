@@ -1,0 +1,149 @@
+<section
+  id="home"
+  class="min-h-screen flex flex-col items-center py-12 px-6 text-center bg-gray-50 dark:bg-gray-900 transition-colors"
+>
+  <div class="my-auto text-center px-6 max-w-3xl animate-fadeIn">
+    <!-- Profile Image -->
+    <div class="flex justify-center mb-6">
+      <img
+        src="/assets/img/profile.webp"
+        alt="Kapil Kuthe - Senior Backend Developer"
+        class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white object-cover shadow-lg mb-6 dark:border-gray-800"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+
+    <!-- Name -->
+    <h1
+      class="text-3xl md:text-5xl font-extrabold text-slate-800 dark:text-gray-100 mb-4"
+    >
+      Kapil Kuthe
+    </h1>
+
+    <!-- Typing Tagline -->
+    <p
+      id="tagline"
+      class="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-6 h-8"
+    >
+      <!-- text will type here -->
+    </p>
+
+    <!-- Rotating Roles -->
+    <div class="text-xl md:text-2xl font-semibold text-amber-800 dark:text-amber-400 h-10 mb-6">
+      <span id="role-rotator" class="inline-block"></span>
+    </div>
+
+    <!-- Self Intro -->
+    <p
+      class="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-6 max-w-3xl mx-auto"
+    >
+      I’m a <strong>Backend Developer</strong> passionate about building
+      scalable, secure, and high-performance systems in the
+      <strong>fintech space</strong>. From
+      <strong>real-time stock data APIs</strong> to
+      <strong>banking microservices</strong>, I enjoy solving complex problems
+      with <strong>Go</strong>, <strong>Java Spring Boot</strong>, and modern
+      tools like <strong>Redis</strong>, <strong>PostgreSQL</strong>, and
+      <strong>Docker</strong>. Always <em>curious</em>, I thrive on learning and
+      experimenting with new technologies to craft clean, reliable, and
+      future-ready solutions.
+    </p>
+
+    <!-- Badges -->
+    <div class="flex justify-center flex-wrap gap-3 mb-8">
+      <span class="px-4 py-1 bg-gray-200 dark:bg-gray-700 text-sm rounded-full"
+        >Backend</span
+      >
+      <span class="px-4 py-1 bg-gray-200 dark:bg-gray-700 text-sm rounded-full"
+        >Fintech</span
+      >
+      <span class="px-4 py-1 bg-gray-200 dark:bg-gray-700 text-sm rounded-full"
+        >Curious</span
+      >
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="space-x-4 flex flex-wrap justify-center gap-4">
+      <a
+        href="#projects"
+        class="px-6 py-3 bg-amber-700 text-white rounded-lg shadow hover:bg-amber-800 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-600 transition font-medium"
+        >View Projects</a
+      >
+      <a
+        href="/assets/Kapil_Kuthe_Resume.pdf"
+        download
+        class="px-6 py-3 bg-gray-800 text-white rounded-lg shadow hover:bg-gray-700 dark:bg-gray-200 dark:text-gray-900 dark:hover:bg-gray-300 transition"
+        >Download Resume</a
+      >
+    </div>
+  </div>
+
+  <!-- Typing + Rotator Script -->
+  <script>
+    function initHeroAnimations() {
+      const taglineText = "Brewing Secure APIs for the Future of Fintech ☕";
+      const taglineEl = document.getElementById("tagline");
+      let i = 0;
+
+      if (taglineEl) {
+        function typeTagline() {
+          if (i < taglineText.length) {
+            taglineEl!.textContent += taglineText.charAt(i);
+            i++;
+            setTimeout(typeTagline, 70);
+          } else {
+            taglineEl!.innerHTML += '<span class="animate-pulse">|</span>';
+          }
+        }
+        typeTagline();
+      }
+
+      const roles = ["Backend Developer", "Fintech Builder", "Forever Curious"];
+      let index = 0;
+      const rotator = document.getElementById("role-rotator");
+
+      if (rotator) {
+        function showRole() {
+          rotator!.classList.add("opacity-0", "translate-y-2");
+          setTimeout(() => {
+            rotator!.textContent = roles[index];
+            rotator!.classList.remove("opacity-0", "translate-y-2");
+            rotator!.classList.add("opacity-100", "translate-y-0");
+          }, 200);
+          index = (index + 1) % roles.length;
+        }
+
+        showRole();
+        setInterval(showRole, 2500);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initHeroAnimations, {
+        once: true,
+      });
+    } else {
+      initHeroAnimations();
+    }
+  </script>
+</section>
+
+<style>
+  /* Fade-in animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 1.2s ease-out both;
+  }
+</style>
