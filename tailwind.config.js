@@ -1,5 +1,5 @@
 module.exports = {
-  content: ["./src/**/*.{njk,md,html}"],
+  content: ["./src/**/*.{njk,md,html,astro}"],
   darkMode: "class", // toggle with .dark
   theme: {
     extend: {
