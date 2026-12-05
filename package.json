@@ -4,14 +4,13 @@
   "description": "Kapil Kuthe - Personal Portfolio with Eleventy and Tailwind",
   "main": ".eleventy.js",
   "scripts": {
-    "start": "eleventy --serve",
-    "dev": "concurrently \"npm run css:watch\" \"npm run start\"",
+    "start": "astro dev",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
     "css:build": "postcss src/assets/css/input.css -o src/assets/css/style.css",
     "css:watch": "postcss src/assets/css/input.css -o src/assets/css/style.css --watch",
-    "build": "npm run css:build && eleventy",
-    "build:prod": "NODE_ENV=production postcss src/assets/css/input.css -o src/assets/css/style.css --env production && eleventy",
-    "dev:astro": "astro dev",
-    "build:astro": "astro build"
+    "build:eleventy": "npm run css:build && eleventy"
   },
   "keywords": [
     "eleventy",
